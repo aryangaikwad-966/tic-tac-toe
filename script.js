@@ -34,7 +34,7 @@
 
       function onCellClick(e){
         const i = Number(e.currentTarget.dataset.index);
-        if(!running || board[i]) return;
+        if(!running || board[i] || (vsAI && cur === 'O')) return;
         makeMove(i, cur);
         if(checkWin(cur)) return endRound(cur);
         if(board.every(v=>v)) return endRound('D');
