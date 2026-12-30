@@ -12,7 +12,8 @@
       let board = Array(9).fill(''); 
       let cur = 'X';
       let running = true;
-      let vsAI = true; 
+      let vsAI = true;
+      let aiTimer = null;
       let scores = { X:0, O:0, D:0 };
 
       const wins = [
@@ -43,7 +44,7 @@
 
         if(vsAI && cur === 'O'){
          
-          setTimeout(()=>{ aiMove(); }, 300);
+          aiTimer = setTimeout(()=>{ aiMove(); }, 300);
         }
       }
 
@@ -90,6 +91,7 @@
         board = Array(9).fill('');
         cur = 'X';
         running = true;
+        if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
         updateTurn();
         createBoard();
       }
