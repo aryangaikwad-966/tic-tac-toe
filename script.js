@@ -53,6 +53,7 @@
         const cell = boardEl.querySelector('[data-index="'+i+'"]');
         cell.textContent = player;
         cell.classList.add('disabled');
+        cell.setAttribute('aria-disabled', 'true');
       }
 
       function checkWin(player){
